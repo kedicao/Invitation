@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsere Hochzeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..700,50,1;1,9..144,500..700,100,1&family=DM+Sans:wght@400;500&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful-mystic but still tender — a garden wedding by moonlight
+   IDEA: a hand-printed apothecary label / moon-garden invitation
+   PICTURE: herb wreath under a crescent moon, toadstools at its foot, twinkling stars, rising fireflies
+   COLOUR and TYPE: deep plum night, moss & herb greens, lavender accent; Fraunces (wonky) + DM Sans
+   LAYOUT: centred card hero, moss band for the day, calm one-column RSVP */
+:root{color-scheme:dark;
+  --bg:#1d0f28;--ink:#f4ecf8;--soft:#bea9cc;
+  --olive:#34502f;--olive-ink:#f4ecf8;--leaf:#7fae6a;--leaf2:#4f7a45;
+  --blush:#c9a3f2;--blush-d:#d2b2f7;--line:#43305a;--field:#2a1839;--glow:#c8f08a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#3b1f55 0%,transparent 60%),var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,.serif{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-weight:600;font-variation-settings:"SOFT" 100,"WONK" 1}
+h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 .6em;text-wrap:balance}
+a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
+nav a{text-decoration:none;color:var(--soft);padding:10px 4px}nav a:hover{color:var(--ink)}
+.lang{display:flex;gap:4px;margin-inline-start:8px;flex:none}.lang button{white-space:nowrap}
+.lang button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--soft);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blush);border-color:var(--blush);color:#1d0f28}
+/* hero */
+.hero{text-align:center;padding-top:clamp(20px,3vw,40px)}
+.wreath{position:relative;width:min(560px,100%);aspect-ratio:1/1;margin:0 auto}
+.wreath svg{position:absolute;inset:0;width:100%;height:100%}
+.names{position:absolute;inset:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.names .pre{font-size:clamp(13px,2.4vw,15px);color:var(--soft);letter-spacing:.02em}
+.names h1{font-size:clamp(40px,9vw,72px);line-height:1;margin:6px 0;text-wrap:balance}
+.names .amp{display:block;font-style:italic;font-weight:500;color:var(--glow);font-size:.7em;margin:2px 0}
+.names .date{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:clamp(16px,3.4vw,26px);font-weight:500}
+.hero .where{font-size:17px;color:var(--soft);margin:4px 0 0}
+.count{display:inline-flex;gap:10px;align-items:baseline;margin-top:18px;padding:10px 20px;border-radius:99px;background:var(--field);font-size:15px;color:var(--soft)}
+.count b{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:26px;color:var(--ink);font-weight:600}
+.cta{display:inline-block;margin-top:22px;background:var(--blush);color:#1d0f28;text-decoration:none;padding:13px 28px;border-radius:99px;font-weight:500;min-height:44px}
+.cta:hover{filter:brightness(1.1)}
+@media(prefers-reduced-motion:no-preference){.wreath svg{animation:grow 1.6s ease-out both}@keyframes grow{from{opacity:0;transform:scale(.94) rotate(-4deg)}to{opacity:1;transform:none}}}
+/* day */
+.day{background:radial-gradient(900px 400px at 85% 0%,#46663e 0%,transparent 70%),var(--olive);color:var(--olive-ink)}
+.day .sub{color:#d9e8cc;margin:-.4em 0 1.6em}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+.sched li:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+.sched time{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:30px;line-height:1;white-space:nowrap;color:var(--glow);font-style:italic}
+.sched strong{display:block;font-size:18px;font-weight:500}
+.sched span{color:#d9e8cc;font-size:15.5px}
+/* place */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;background:linear-gradient(160deg,#2a1839,#22122f)}
+.card h3{margin:0 0 6px;font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:26px;font-weight:600}
+.card p{margin:.3em 0;color:var(--soft)}.card p.ink{color:var(--ink)}
+.link{display:inline-block;margin-top:12px;color:var(--blush-d);font-weight:500;text-underline-offset:3px;padding:8px 0}
+/* rsvp */
+.rsvp .wrap{max-width:620px}
+.rsvp .sub{color:var(--soft);margin:-.4em 0 1.6em}
+form{display:grid;gap:18px}
+label,.lbl{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blush-d);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills label{margin:0;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:46px;cursor:pointer;font-weight:400;background:var(--field)}
+.pills input{width:18px;height:18px;min-height:0;accent-color:var(--blush);margin:0}
+.pills label:has(input:checked){border-color:var(--blush);box-shadow:inset 0 0 0 1px var(--blush)}
+.only-yes[hidden]{display:none}
+.err{color:var(--blush-d);font-size:14px;min-height:1.2em;margin:0}
+button.send{font:inherit;font-weight:500;background:var(--blush);color:#1d0f28;border:0;border-radius:99px;padding:14px 28px;min-height:48px;cursor:pointer;justify-self:start}
+.done{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--field)}
+.done h3{margin:0 0 6px;font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:28px}
+.done pre{white-space:pre-wrap;font:14.5px/1.55 "DM Sans","Noto Sans SC",sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ghost{font:inherit;font-size:15px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.small{font-size:14px;color:var(--soft)}
+/* sticky nav + active link */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--blush-d)}
+/* petals */
+.hero{position:relative;overflow:hidden}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero>*:not(.petals){position:relative;z-index:1}
+.petal{position:absolute;bottom:-12px;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 2px color-mix(in srgb,var(--glow) 70%,transparent);opacity:0}
+@media(prefers-reduced-motion:no-preference){.petal{animation:rise linear infinite}}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(30px,-50vh);opacity:.6}80%{opacity:.9}100%{transform:translate(-20px,-105vh);opacity:0}}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.twinkle{animation:none}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}}
+/* countdown units */
+.count{gap:14px;padding:12px 22px}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:3.2em}
+.unit b{font-variant-numeric:tabular-nums;line-height:1.05}
+.unit small{font-size:12.5px;color:var(--soft)}
+/* gallery */
+.gallery{padding-inline:0}
+.gallery .head{padding-inline:max(5vw,16px);max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.gallery .head p{color:var(--soft);margin:-.4em 0 1.2em}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,16px) 18px max(5vw,16px,calc((100vw - 1040px)/2 + 5vw));scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(620px,84%);scroll-snap-align:center;margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--field);transition:transform .5s ease,opacity .5s ease;opacity:.6;transform:scale(.95)}
+.slide.cur{opacity:1;transform:none}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 16px;color:#fff;font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:22px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--olive-ink);text-align:center;padding:20px}
+.ph svg{width:56px;height:56px;opacity:.9}
+.ph span{font-size:15px;opacity:.9}
+.gctl{display:flex;align-items:center;gap:10px;justify-content:center;padding:0 16px}
+.gbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;padding:0;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current=true]{width:26px;background:var(--blush-d)}
+.play{font:inherit;font-size:14px}
+/* reveal */
+@media(prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+.sched li.rv:nth-child(2){transition-delay:.12s}.sched li.rv:nth-child(3){transition-delay:.24s}.sched li.rv:nth-child(4){transition-delay:.36s}}
+/* venue, stay, gifts */
+.card.solo{max-width:620px}
+.alt{background:#24132f;border-block:1px solid var(--line)}
+#stay .sub{color:var(--soft);margin:-.4em 0 1.6em;max-width:680px}
+.hotels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.hotels .card h3{font-size:22px}
+.note{margin:0;padding:14px 16px;border-left:3px solid var(--blush);background:var(--field);border-radius:0 10px 10px 0;font-size:15px}
+#stay .note{margin-top:22px;border-left-color:var(--glow);max-width:680px}
+.gifts{background:radial-gradient(900px 400px at 15% 0%,#46663e 0%,transparent 70%),var(--olive);color:var(--olive-ink);text-align:center}
+.gifts .wrap{max-width:640px}
+.gifts p{color:#d9e8cc;margin:.7em 0;text-wrap:pretty}
+.gifts .lead{font-family:Fraunces,"Noto Serif SC",Georgia,serif;font-size:clamp(20px,2.6vw,24px);color:var(--olive-ink)}
+.sprig{width:64px;height:64px;display:block;margin:0 auto 8px}
+/* rsvp: people lists */
+.hint{margin:-2px 0 10px;font-size:14px;color:var(--soft)}
+.list{display:grid;gap:10px;margin:10px 0}
+.list:empty{display:none}
+.item{display:flex;gap:10px;align-items:center}
+.item .who{flex:none;min-width:4.8em;color:var(--soft);font-size:15px}
+.item>input{flex:1}
+.person{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.diet2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.diet2{grid-template-columns:minmax(0,1fr)}}
+.age{display:flex;align-items:center;gap:8px;flex:1}
+.age input{max-width:6.5em}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--soft);font-size:20px;line-height:1;cursor:pointer}
+.x:hover{color:var(--ink)}
+.add{margin-top:4px}
+#kidsBox{margin-top:12px}
+button.cta{border:0;font:inherit;font-weight:500;cursor:pointer}
+.steps{margin:10px 0 0;padding-left:1.3em}
+.steps li{margin:4px 0}
+footer{text-align:center;padding:40px 16px 56px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .serif{font-size:26px;color:var(--ink);display:block;margin-bottom:4px}
+@media(max-width:600px){.grid2,.row{grid-template-columns:minmax(0,1fr)}.sched li{grid-template-columns:5.2em minmax(0,1fr);gap:12px}.sched time{font-size:24px}nav{font-size:14px;gap:0 12px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}nav a{flex:none}.lang{order:-1;margin:0 8px 0 0}}
+</style>
+</head>
+<body>
+<nav aria-label="Seiten">
+  <a href="#home" data-i="navHome">Start</a>
+  <!-- <a href="#fotos" data-i="navPhotos">Fotos</a> -->
+  <a href="#ablauf" data-i="navDay">Ablauf</a>
+  <a href="#ort" data-i="navPlace">Ort</a>
+  <a href="#stay" data-i="navStay">Übernachtung</a>
+  <a href="#gifts" data-i="navGifts">Geschenke</a>
+  <a href="#rsvp" data-i="navRsvp">Zusage</a>
+  <div class="lang" role="group" aria-label="Sprache / Language / 语言">
+    <button type="button" data-lang="de" aria-pressed="true">DE</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+  </div>
+</nav>
+
+<header class="band hero" id="home">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="wreath">
+    <svg viewBox="0 0 400 400" aria-hidden="true" id="wreathSvg">
+      <defs>
+        <radialGradient id="halo"><stop offset="0" stop-color="#6b3f93" stop-opacity=".55"/><stop offset="1" stop-color="#6b3f93" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moonG" cx=".35" cy=".35"><stop offset="0" stop-color="#fbf6ff"/><stop offset="1" stop-color="#d9c4ef"/></radialGradient>
+        <path id="lf" d="M0 0 C6 -7 18 -9 26 0 C18 9 6 7 0 0Z"/>
+        <g id="lav"><path d="M0 6 C0 -10 0 -24 0 -40" stroke="#6f9a5a" stroke-width="1.3" fill="none"/><ellipse cx="-1.8" cy="-12.0" rx="2.60" ry="3.40" fill="#cfa9f5"/><ellipse cx="1.8" cy="-15.1" rx="2.48" ry="3.28" fill="#b48ae6"/><ellipse cx="-1.8" cy="-18.2" rx="2.36" ry="3.16" fill="#cfa9f5"/><ellipse cx="1.8" cy="-21.3" rx="2.24" ry="3.04" fill="#b48ae6"/><ellipse cx="-1.8" cy="-24.4" rx="2.12" ry="2.92" fill="#cfa9f5"/><ellipse cx="1.8" cy="-27.5" rx="2.00" ry="2.80" fill="#b48ae6"/><ellipse cx="-1.8" cy="-30.6" rx="1.88" ry="2.68" fill="#cfa9f5"/><ellipse cx="1.8" cy="-33.7" rx="1.76" ry="2.56" fill="#b48ae6"/><ellipse cx="-1.8" cy="-36.8" rx="1.64" ry="2.44" fill="#cfa9f5"/></g>
+        <path id="nl" d="M0 0 C4 -5 14 -7 22 -2 C14 1 5 2 0 0Z"/>
+        <path id="star" d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z"/>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#halo)"/>
+      <g fill="var(--glow)">
+        <use href="#star" class="twinkle" transform="translate(40 60) scale(1.2)"/>
+        <use href="#star" class="twinkle" style="animation-delay:-1s" transform="translate(360 80)"/>
+        <use href="#star" class="twinkle" style="animation-delay:-2s" transform="translate(30 300) scale(.8)"/>
+        <use href="#star" class="twinkle" style="animation-delay:-.5s" transform="translate(372 290) scale(1.1)"/>
+        <use href="#star" class="twinkle" style="animation-delay:-1.6s" transform="translate(300 24) scale(.7)"/>
+        <use href="#star" class="twinkle" style="animation-delay:-2.4s" transform="translate(96 22) scale(.6)"/>
+      </g>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="var(--leaf2)" stroke-width="1" stroke-dasharray="2 6" opacity=".7"/>
+      <g id="leaves"></g>
+      <g transform="translate(200 44)">
+        <circle r="30" fill="url(#moonG)"/>
+        <circle r="27" cx="12" cy="-6" fill="var(--bg)"/>
+      </g>
+      <g transform="translate(200 372)" id="bouquet">
+        <use href="#nl" fill="var(--leaf2)" transform="rotate(-150) scale(1.3)"/>
+        <use href="#nl" fill="var(--leaf)" transform="rotate(-30) scale(1.3)"/>
+        <use href="#lav" transform="rotate(-38) scale(1.1)"/>
+        <use href="#lav" transform="rotate(-20) scale(1.2)"/>
+        <use href="#lav" transform="rotate(0) scale(1.3)"/>
+        <use href="#lav" transform="rotate(20) scale(1.2)"/>
+        <use href="#lav" transform="rotate(38) scale(1.1)"/>
+        <path d="M-2 2 C-16 -8 -22 6 -6 6 M2 2 C16 -8 22 6 6 6" stroke="var(--glow)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M-3 5 L-10 18 M3 5 L9 19" stroke="var(--glow)" stroke-width="2" stroke-linecap="round"/>
+        <circle r="3" cy="4" fill="var(--glow)"/>
+      </g>
+    </svg>
+    <div class="names">
+      <span class="pre" data-i="pre">Wir heiraten</span>
+      <h1><span id="n1"></span><span class="amp">&amp;</span><span id="n2"></span></h1>
+      <span class="date" id="heroDate"></span>
+    </div>
+  </div>
+  <p class="where" id="heroWhere"></p>
+  <div class="count" id="count" aria-live="off">
+    <div class="unit"><b id="cd-d">–</b><small data-i="uD">Tage</small></div>
+    <div class="unit"><b id="cd-h">–</b><small data-i="uH">Stunden</small></div>
+    <div class="unit"><b id="cd-m">–</b><small data-i="uM">Minuten</small></div>
+    <div class="unit"><b id="cd-s">–</b><small data-i="uS">Sekunden</small></div>
+  </div><br>
+  <a class="cta" href="#rsvp" data-i="cta">Jetzt zusagen</a>
+</header>
+
+<!-- PHOTOS SECTION (commented out)
+<section class="band gallery" id="fotos" aria-roledescription="carousel">
+  <div class="head rv">
+    <div><h2 data-i="photoTitle">Unsere Geschichte</h2><p data-i="photoSub">Ein paar Momente, die uns hierher gebracht haben.</p></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Fotos"></div>
+  <div class="gctl">
+    <button class="gbtn" type="button" id="prev" aria-label="Zurück">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="gbtn" type="button" id="next" aria-label="Weiter">›</button>
+    <button class="ghost play" type="button" id="play" data-i="pause">Pause</button>
+  </div>
+</section>
+-->
+
+<section class="band day" id="ablauf">
+  <div class="wrap">
+    <h2 data-i="dayTitle">Der Ablauf</h2>
+    <p class="sub" id="daySub"></p>
+    <ul class="sched" id="sched"></ul>
+  </div>
+</section>
+
+<section class="band" id="ort">
+  <div class="wrap">
+    <h2 data-i="placeTitle">Der Ort</h2>
+    <div class="card solo">
+      <h3 id="venueName"></h3>
+      <p class="ink" id="venueAddr"></p>
+      <p id="venueNote"></p>
+      <a class="link" id="mapLink" href="#" target="_blank" rel="noopener" data-i="map">Route in Google Maps öffnen →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="stay">
+  <div class="wrap">
+    <h2 data-i="stayTitle">Übernachtung</h2>
+    <p class="sub" data-i="staySub"></p>
+    <div class="hotels" id="hotels"></div>
+    <p class="note" data-i="stayHelp"></p>
+  </div>
+</section>
+
+<section class="band gifts" id="gifts">
+  <div class="wrap">
+    <svg class="sprig" viewBox="-30 -52 60 62" aria-hidden="true"><use href="#lav" transform="rotate(-24)"/><use href="#lav" transform="scale(1.15)"/><use href="#lav" transform="rotate(24)"/></svg>
+    <h2 data-i="giftTitle">Geschenke</h2>
+    <p class="lead" data-i="gift1"></p>
+    <p data-i="gift2"></p>
+    <p data-i="gift3"></p>
+  </div>
+</section>
+
+<section class="band rsvp" id="rsvp">
+  <div class="wrap">
+    <h2 data-i="rsvpTitle">Kommst du?</h2>
+    <p class="sub" id="rsvpSub"></p>
+    <form id="form" novalidate>
+      <div><label for="f-name" data-i="fName">Dein Name</label><input id="f-name" autocomplete="name" required></div>
+      <div><span class="lbl" data-i="fCome">Bist du dabei?</span>
+        <div class="pills">
+          <label><input type="radio" name="come" value="yes"><span data-i="yes">Ja, ich komme gern</span></label>
+          <label><input type="radio" name="come" value="maybe"><span data-i="maybe">Vielleicht</span></label>
+          <label><input type="radio" name="come" value="no"><span data-i="no">Leider nicht</span></label>
+        </div></div>
+      <div class="only-yes" hidden>
+        <span class="lbl" data-i="fDietYou">Dein Essen</span>
+        <div class="diet2">
+          <select id="f-diet" class="pdiet"><option value="all" data-i="dAll">Keine Einschränkungen</option><option value="veg" data-i="dVeg">Vegetarisch</option><option value="vegan" data-i="dVegan">Vegan</option></select>
+          <input id="f-allergy" class="pallergy" type="text" autocomplete="off">
+        </div>
+      </div>
+      <div class="only-yes" hidden>
+        <span class="lbl" data-i="fMore">Weitere Erwachsene</span>
+        <p class="hint" data-i="fMoreHint"></p>
+        <div class="list" id="adults"></div>
+        <button class="ghost add" type="button" id="addAdult" data-i="addAdult">+ Person hinzufügen</button>
+      </div>
+      <div class="only-yes" hidden>
+        <span class="lbl" data-i="fKidsQ">Bringst du Kinder mit?</span>
+        <div class="pills">
+          <label><input type="radio" name="kids" value="yes"><span data-i="kYes">Ja</span></label>
+          <label><input type="radio" name="kids" value="no" checked><span data-i="kNo">Nein</span></label>
+        </div>
+        <div id="kidsBox" hidden>
+          <div class="list" id="kids"></div>
+          <button class="ghost add" type="button" id="addKid" data-i="addKid">+ Kind hinzufügen</button>
+        </div>
+      </div>
+      <div><label for="f-msg" data-i="fMsg">Nachricht an uns (optional)</label><p class="hint" data-i="msgHint"></p><textarea id="f-msg"></textarea></div>
+      <p class="note" data-i="howTo"></p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="send" type="submit" data-i="send">Nachricht erstellen</button>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3 data-i="doneTitle">Fast geschafft!</h3>
+      <p data-i="doneText"></p>
+      <ol class="steps"><li data-i="step1"></li><li data-i="step2"></li></ol>
+      <pre id="summary"></pre>
+      <div class="btns">
+        <button class="cta" type="button" id="copy" style="margin:0" data-i="copy">Text kopieren</button>
+        <button class="ghost" type="button" id="edit" data-i="edit">Ändern</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><span class="serif" id="footNames"></span><span id="footDate"></span><br><span class="small"></span></footer>
+
+<script>
+{
+/* ======== CONFIG — edit everything here ======== */
+const CONFIG = {
+  name1: "Kedi", name2: "Martin",
+  date: "2027-05-15", // YYYY-MM-DD
+  venue: "Schlosscafé Köpenick",
+  address: "Schlossinsel 1, 12557 Berlin, Germany",
+  mapsQuery: "Schlosscafé Köpenick",
+  rsvpBy: "2026-12-10",
+  // Hotels nearby (guests book themselves). Add, remove or edit entries.
+  // "url" and "phone" are optional – without a url, the link opens Google Maps instead.
+  // In a url, {checkIn} becomes the wedding date and {checkOut} the day after.
+  hotels: [
+    { name: "appartello – smarttime living Berlin", address: "", phone: "", url: "https://www.appartello-berlin.de/",
+      note: { de: "In der Nähe unserer Wohnung", en: "Close to our apartment", zh: "离我们家很近" } },
+    { name: "NYX Hotel Berlin Köpenick", address: "", phone: "", url: "https://www.leonardo-hotels.com/berlin/nyx-hotel-berlin-kopenick",
+      note: { de: "Direkt neben dem Abendessen und der Party", en: "Right next to the dinner party", zh: "就在晚宴派对场地旁边" } },
+    { name: "Hotel Am Schloss Köpenick Berlin by Golden Tulip", address: "", phone: "",
+      url: "https://www.louvrehotels.com/en-us/booking/room-display?checkInDate={checkIn}&checkOutDate={checkOut}&adults%5B%5D=2&children%5B%5D=0&searchType=lowest&currencyCode=EUR&hotelCode=DEBERLAAA",
+      note: { de: "Direkt neben dem Abendessen und der Party", en: "Right next to the dinner party", zh: "就在晚宴派对场地旁边" } }
+  ],
+  // Photos: put image files next to this page (e.g. photos/01.jpg) and list them here.
+  // Slides without a working "src" show a placeholder.
+  photos: [
+    { src: "photos/01.jpg", de: "Wie alles begann", en: "Where it all began", zh: "一切的开始" },
+    { src: "photos/02.jpg", de: "Unsere erste Reise", en: "Our first trip", zh: "我们的第一次旅行" },
+    { src: "photos/03.jpg", de: "Der Antrag", en: "The proposal", zh: "求婚" },
+    { src: "photos/04.jpg", de: "Alltag zu zweit", en: "Everyday us", zh: "两个人的日常" },
+    { src: "photos/05.jpg", de: "Bald verheiratet", en: "Almost married", zh: "即将成婚" }
+  ],
+  autoplaySeconds: 4.5,
+  schedule: [
+    { time: "17:00", de: ["Empfang", "Willkommensdrinks im Schloss, spaziert über die Schlossinsel und kommt in Feierlaune"], en: ["Reception", "Welcome drinks at the castle, stroll around the castle island and get in the party mood"], zh: ["迎宾酒会", "在城堡享用迎宾饮品，到城堡岛上走走，找找派对的感觉"] },
+    { time: "18:30", de: ["Abendessen", "Buffet und gemeinsames Feiern"], en: ["Dinner", "Buffet dinner and celebrating together"], zh: ["晚宴", "自助晚餐，一起庆祝"] },
+    { time: "21:00", de: ["Party", "Offene Bar, Musik und Tanzen bis Mitternacht"], en: ["Party", "Open bar, music and dancing until midnight"], zh: ["派对", "酒水畅饮，音乐与舞蹈直到午夜"] },
+    { time: "00:00", de: ["Ende", "Zeit, Gute Nacht zu sagen"], en: ["The end", "Time to say good night"], zh: ["结束", "互道晚安"] }
+  ],
+  text: {
+    // optional extra line under the venue address (leave "" to hide it)
+    de: { venueNote: "" },
+    en: { venueNote: "" },
+    zh: { venueNote: "" }
+  }
+};
+/* ================================================ */
+
+const T = {
+  // name1 / name2: the couple's names as shown in each language (falls back to CONFIG.name1 / name2 if left empty)
+  de:{name1:"Kedi",name2:"Martin",
+    navHome:"Start",navDay:"Ablauf",navPlace:"Ort",navStay:"Übernachtung",navGifts:"Geschenke",navRsvp:"Zusage",pre:"Wir haben geheiratet",cta:"Jetzt zusagen",dayTitle:"Der Ablauf",daySub:"Ein Abend mit euch – so haben wir ihn geplant.",placeTitle:"Der Ort",map:"Route in Google Maps öffnen →",
+    stayTitle:"Übernachtung",staySub:"Wer nach dem Feiern nicht mehr nach Hause fahren möchte, findet hier ein paar Unterkünfte in der Nähe. Bitte bucht euer Zimmer selbst und direkt bei der Unterkunft.",stayHelp:"Ihr braucht Hilfe bei der Suche oder Buchung? Sagt uns einfach Bescheid – zum Beispiel in eurer Nachricht bei der Zusage – und wir helfen gern weiter.",hWeb:"Zur Website →",hMap:"Auf der Karte zeigen →",hTel:"Tel.",
+    giftTitle:"Geschenke",gift1:"Das schönste Geschenk ist, dass ihr diesen Tag mit uns feiert.",gift2:"Für unser Zuhause haben wir eigentlich schon alles, was wir brauchen. Wer uns trotzdem etwas schenken möchte: Am meisten freuen wir uns über einen kleinen Beitrag zur Feier.",gift3:"Und wer lieber etwas Eigenes aussucht – darüber freuen wir uns natürlich auch von Herzen.",
+    rsvpTitle:"Kommst du?",rsvpSub:"Bitte gib uns bis zum {d} Bescheid.",fName:"Dein Name",fCome:"Bist du dabei?",yes:"Ja, ich komme gern",maybe:"Vielleicht",no:"Leider nicht",
+    fMore:"Weitere Erwachsene",fMoreHint:"Kommst du in Begleitung? Füge jede weitere erwachsene Person mit Namen und Essenswünschen hinzu.",addAdult:"+ Person hinzufügen",personN:"Person {n}",namePh:"Vor- und Nachname",
+    fKidsQ:"Bringst du Kinder mit?",kYes:"Ja",kNo:"Nein",kidN:"Kind {n}",ageLbl:"Alter",yrs:"Jahre",addKid:"+ Kind hinzufügen",remove:"Entfernen",
+    fDietYou:"Dein Essen",dAll:"Keine Einschränkungen",dVeg:"Vegetarisch",dVegan:"Vegan",allergyPh:"Allergien / Unverträglichkeiten (optional)",lAllergy:"Allergien",
+    fMsg:"Nachricht an uns (optional)",msgHint:"Zum Beispiel Fragen, Wünsche – oder wenn ihr Hilfe bei der Unterkunft braucht.",
+    howTo:"So funktioniert's: Wenn du alles ausgefüllt hast, erstellen wir daraus eine fertige Nachricht. Die kopierst du einfach und schickst sie uns als Nachricht, z. B. per WhatsApp oder WeChat.",
+    send:"Nachricht erstellen",doneTitle:"Fast geschafft!",doneText:"Deine Antwort ist noch nicht bei uns angekommen – bitte schick sie uns noch:",step1:"Tippe auf „Text kopieren“.",step2:"Füge den Text in eine Nachricht an uns ein (z. B. WhatsApp oder WeChat) und schick sie ab.",
+    copy:"Text kopieren",copied:"Kopiert ✓",edit:"Ändern",errName:"Bitte gib deinen Namen ein.",errCome:"Bitte wähle, ob du dabei bist.",errAdults:"Bitte trag die Namen aller weiteren Erwachsenen ein (oder entferne leere Zeilen).",errKids:"Bitte gib das Alter aller Kinder an (oder entferne leere Zeilen).",
+    subj:"Zusage Hochzeit",lName:"Name",lCome:"Dabei",lAd:"Erwachsene",lCh:"Kinder",none:"keine",ageFmt:"{a} Jahre",lDiet:"Essen",lMsg:"Nachricht",past:"Heute ist es so weit!",locale:"de-DE",
+    navPhotos:"Fotos",uD:"Tage",uH:"Stunden",uM:"Minuten",uS:"Sekunden",photoTitle:"Unsere Geschichte",photoSub:"Ein paar Momente, die uns hierher gebracht haben.",pause:"Pause",play:"Abspielen",phText:"Foto {n} – hier kommt euer Bild hin"},
+  en:{name1:"Kedi",name2:"Martin",
+    navHome:"Home",navDay:"The day",navPlace:"Venue",navStay:"Stay",navGifts:"Gifts",navRsvp:"RSVP",pre:"We're married",cta:"RSVP now",dayTitle:"The day",daySub:"An evening with all of you – here's the plan.",placeTitle:"The venue",map:"Open directions in Google Maps →",
+    stayTitle:"Staying overnight",staySub:"If you'd rather not travel home after the party, here are a few places to stay nearby. Please book your room yourself, directly with the accommodation.",stayHelp:"Need a hand finding or booking something? Just let us know – for example in your RSVP message – and we're happy to help.",hWeb:"Visit website →",hMap:"Show on map →",hTel:"Tel.",
+    giftTitle:"Gifts",gift1:"The best gift is having you celebrate this day with us.",gift2:"We already have just about everything we need for our home. If you'd still like to give us something, a small contribution towards our wedding party would mean the most to us.",gift3:"And if you'd rather choose something yourself, we'll of course be delighted with that too.",
+    rsvpTitle:"Will you join us?",rsvpSub:"Please let us know by {d}.",fName:"Your name",fCome:"Are you coming?",yes:"Yes, happily",maybe:"Maybe",no:"Sadly not",
+    fMore:"Other adults",fMoreHint:"Bringing someone along? Add each additional adult with their name and food preferences.",addAdult:"+ Add a person",personN:"Person {n}",namePh:"First and last name",
+    fKidsQ:"Are you bringing children?",kYes:"Yes",kNo:"No",kidN:"Child {n}",ageLbl:"Age",yrs:"years",addKid:"+ Add a child",remove:"Remove",
+    fDietYou:"Your food",dAll:"No restrictions",dVeg:"Vegetarian",dVegan:"Vegan",allergyPh:"Allergies / intolerances (optional)",lAllergy:"Allergies",
+    fMsg:"Message for us (optional)",msgHint:"For example questions, wishes – or if you'd like help with accommodation.",
+    howTo:"How it works: once you've filled everything in, we'll turn it into a ready-made message. Just copy it and send it to us as a message, e.g. on WhatsApp or WeChat.",
+    send:"Create message",doneTitle:"Almost done!",doneText:"Your reply hasn't reached us yet – please send it to us:",step1:"Tap “Copy text”.",step2:"Paste it into a message to us (e.g. WhatsApp or WeChat) and send it.",
+    copy:"Copy text",copied:"Copied ✓",edit:"Edit",errName:"Please enter your name.",errCome:"Please choose whether you're coming.",errAdults:"Please enter the names of all other adults (or remove empty rows).",errKids:"Please enter the age of every child (or remove empty rows).",
+    subj:"Wedding RSVP",lName:"Name",lCome:"Coming",lAd:"Adults",lCh:"Children",none:"none",ageFmt:"age {a}",lDiet:"Food",lMsg:"Message",past:"Today is the day!",locale:"en-GB",
+    navPhotos:"Photos",uD:"Days",uH:"Hours",uM:"Minutes",uS:"Seconds",photoTitle:"Our story",photoSub:"A few moments that brought us here.",pause:"Pause",play:"Play",phText:"Photo {n} – your picture goes here"},
+  zh:{name1:"可迪",name2:"马丁",
+    navHome:"首页",navDay:"流程",navPlace:"地点",navStay:"住宿",navGifts:"礼物",navRsvp:"回复",pre:"我们结婚啦",cta:"立即回复",dayTitle:"婚礼流程",daySub:"和你们一起度过的一晚——我们是这样安排的。",placeTitle:"婚礼地点",map:"在 Google 地图中查看路线 →",
+    stayTitle:"住宿",staySub:"如果派对结束后不想再赶路回家，可以参考下面几家附近的住处。请自行直接向住处预订房间。",stayHelp:"需要帮忙找住处或预订吗？告诉我们就好——比如在回复留言里写一句——我们很乐意帮忙。",hWeb:"访问网站 →",hMap:"在地图上查看 →",hTel:"电话",
+    giftTitle:"礼物",gift1:"你们能来和我们一起庆祝，就是最好的礼物。",gift2:"我们的小家里需要的东西其实都已经齐全了。如果你仍想表达心意，我们最希望收到的是一份对婚礼经费的小小支持。",gift3:"当然，如果你更想亲自挑选一份礼物，我们也会由衷地开心。",
+    rsvpTitle:"你会来吗？",rsvpSub:"请在{d}之前告诉我们。",fName:"你的名字",fCome:"你会参加吗？",yes:"会，很乐意参加",maybe:"可能会来",no:"很遗憾不能参加",
+    fMore:"其他成人",fMoreHint:"有人和你一起来吗？请逐一添加每位同行成人的姓名和饮食需求。",addAdult:"+ 添加一位",personN:"第 {n} 位",namePh:"姓名",
+    fKidsQ:"你会带孩子来吗？",kYes:"会",kNo:"不会",kidN:"孩子 {n}",ageLbl:"年龄",yrs:"岁",addKid:"+ 添加孩子",remove:"删除",
+    fDietYou:"你的饮食",dAll:"无忌口",dVeg:"素食（蛋奶素）",dVegan:"纯素",allergyPh:"过敏／不耐受（可选）",lAllergy:"过敏",
+    fMsg:"给我们的留言（可选）",msgHint:"例如问题、心愿——或者需要我们帮忙安排住宿。",
+    howTo:"使用方法：填写完毕后，我们会帮你生成一段完整的回复文字。复制后通过微信发给我们即可。",
+    send:"生成回复",doneTitle:"马上就好！",doneText:"你的回复还没有发到我们这里——请再完成一步：",step1:"点击「复制文字」。",step2:"把文字粘贴到发给我们的消息或邮件里，然后发送。",mailHint:"或者点击「打开邮件」——邮件内容已经帮你填好了。",
+    mailBtn:"打开邮件",copy:"复制文字",copied:"已复制 ✓",edit:"修改",mailTo:"邮箱：",errName:"请输入你的名字。",errCome:"请选择是否参加。",errAdults:"请填写所有同行成人的姓名（或删除空行）。",errKids:"请填写所有孩子的年龄（或删除空行）。",
+    subj:"婚礼回复",lName:"姓名",lCome:"是否参加",lAd:"成人",lCh:"儿童",none:"无",ageFmt:"{a}岁",lDiet:"饮食",lMsg:"留言",past:"就是今天！",locale:"zh-CN",
+    navPhotos:"照片",uD:"天",uH:"小时",uM:"分钟",uS:"秒",photoTitle:"我们的故事",photoSub:"一路走来的几个瞬间。",pause:"暂停",play:"播放",phText:"照片 {n}——你们的照片放在这里"}
+};
+const $ = id => document.getElementById(id);
+let lang = "de";
+try { const s = localStorage.getItem("wlang"); if (s === "en" || s === "de" || s === "zh") lang = s; } catch(e) {}
+
+/* wreath: lavender sprigs + green leaves */
+{
+  const g = $("leaves"); let out = "";
+  const N = 30, deg = r => r * 180 / Math.PI;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2 + 0.05;
+    const nearMoon = Math.abs(a - Math.PI * 1.5) < .32, nearBouquet = Math.abs(a - Math.PI * .5) < .42;
+    if (nearMoon || nearBouquet) continue;
+    const x = 200 + 150 * Math.cos(a), y = 200 + 150 * Math.sin(a), tan = deg(a) + 180;
+    // two leaves on every position, one tipping in, one out
+    out += `<use href="#nl" fill="var(--leaf)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg(a) + 70).toFixed(0)}) scale(1.05)"/>`;
+    out += `<use href="#nl" fill="var(--leaf2)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg(a) + 125).toFixed(0)}) scale(.9)"/>`;
+    // lavender on every other position, leaning along the ring
+    if (i % 2 === 0) out += `<use href="#lav" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(tan + (i % 4 ? 22 : -18)).toFixed(0)}) scale(${i % 3 ? 1 : .85})"/>`;
+  }
+  g.innerHTML = out;
+}
+
+/* petals */
+{
+  let p = "";
+  for (let i = 0; i < 22; i++) {
+    const left = (i * 37 + 11) % 100, dur = 9 + (i * 7) % 8, delay = -((i * 13) % 17), sc = .6 + ((i * 5) % 6) / 10;
+    p += `<i class="petal" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;"></i>`;
+  }
+  $("petals").innerHTML = p;
+}
+
+/* countdown */
+const target = new Date(CONFIG.date + "T" + (CONFIG.schedule[0] ? CONFIG.schedule[0].time : "12:00") + ":00");
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  let ms = target - new Date();
+  if (ms <= 0) { $("count").textContent = T[lang].past; return; }
+  const s = Math.floor(ms / 1000);
+  $("cd-d").textContent = Math.floor(s / 86400);
+  $("cd-h").textContent = pad(Math.floor(s / 3600) % 24);
+  $("cd-m").textContent = pad(Math.floor(s / 60) % 60);
+  $("cd-s").textContent = pad(s % 60);
+}
+const cdTimer = setInterval(tick, 1000);
+
+/* gallery */
+let cur = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, timer = null, hold = false;
+const track = $("track");
+const camera = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.6"/></svg>`;
+const phBg = i => `linear-gradient(${135 + i * 25}deg, var(--olive), var(--leaf) 60%, var(--blush))`;
+function renderGallery() {
+  if (!track) return; // photos section is commented out
+  const t = T[lang], ph = CONFIG.photos;
+  track.innerHTML = ph.map((_, i) => `<figure class="slide" role="group" aria-roledescription="slide"><div class="ph" style="background:${phBg(i)}">${camera}<span></span></div><figcaption></figcaption></figure>`).join("");
+  [...track.children].forEach((f, i) => {
+    const item = ph[i];
+    f.setAttribute("aria-label", (i + 1) + " / " + ph.length);
+    f.querySelector(".ph span").textContent = t.phText.replace("{n}", i + 1);
+    f.querySelector("figcaption").textContent = item[lang] || item.en || "";
+    if (item.src) {
+      const img = new Image();
+      img.alt = item[lang] || "";
+      img.onload = () => { const p = f.querySelector(".ph"); if (p) p.replaceWith(img); };
+      img.src = item.src;
+    }
+  });
+  $("dots").innerHTML = ph.map((_, i) => `<button type="button" aria-label="${i + 1}"></button>`).join("");
+  [...$("dots").children].forEach((b, i) => b.addEventListener("click", () => { go(i); restart(); }));
+  mark();
+}
+function mark() {
+  [...track.children].forEach((f, i) => f.classList.toggle("cur", i === cur));
+  [...$("dots").children].forEach((b, i) => b.setAttribute("aria-current", i === cur));
+}
+function go(i) {
+  const n = CONFIG.photos.length; if (!n) return;
+  cur = (i + n) % n;
+  const s = track.children[cur];
+  track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2 });
+  mark();
+}
+function restart() {
+  clearInterval(timer);
+  if (!track) return;
+  if (playing) timer = setInterval(() => { if (!hold && !document.hidden) go(cur + 1); }, (CONFIG.autoplaySeconds || 4.5) * 1000);
+}
+if (track) {
+$("prev").addEventListener("click", () => { go(cur - 1); restart(); });
+$("next").addEventListener("click", () => { go(cur + 1); restart(); });
+$("play").addEventListener("click", () => { playing = !playing; $("play").textContent = playing ? T[lang].pause : T[lang].play; restart(); });
+track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); restart(); } if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); restart(); } });
+["mouseenter", "focusin", "touchstart"].forEach(ev => track.addEventListener(ev, () => hold = true, { passive: true }));
+["mouseleave", "focusout", "touchend"].forEach(ev => track.addEventListener(ev, () => hold = false, { passive: true }));
+let st = null;
+track.addEventListener("scroll", () => {
+  clearTimeout(st);
+  st = setTimeout(() => {
+    const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = Infinity;
+    [...track.children].forEach((s, i) => { const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    if (best !== cur) { cur = best; mark(); }
+  }, 90);
+}, { passive: true });
+}
+
+const fmt = (iso, opts) => new Date(iso + "T12:00:00").toLocaleDateString(T[lang].locale, opts);
+
+function render() {
+  const t = T[lang], c = CONFIG.text[lang] || CONFIG.text.en;
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = t[el.dataset.i]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  const nm1 = t.name1 || CONFIG.name1, nm2 = t.name2 || CONFIG.name2;
+  $("n1").textContent = nm1; $("n2").textContent = nm2;
+  const long = fmt(CONFIG.date, { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+  $("heroDate").textContent = long;
+  $("heroWhere").textContent = CONFIG.venue + " · " + CONFIG.address;
+  $("daySub").textContent = long + " · " + t.daySub;
+  $("sched").innerHTML = CONFIG.schedule.map(() => `<li><time></time><div><strong></strong><span></span></div></li>`).join("");
+  [...$("sched").children].forEach((li, i) => { const s = CONFIG.schedule[i];
+    li.querySelector("time").textContent = s.time; const tx = s[lang] || s.en; li.querySelector("strong").textContent = tx[0]; li.querySelector("span").textContent = tx[1]; });
+  $("venueName").textContent = CONFIG.venue; $("venueAddr").textContent = CONFIG.address; $("venueNote").textContent = c.venueNote || ""; $("venueNote").hidden = !c.venueNote;
+  $("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery);
+  renderHotels();
+  relabel();
+  $("rsvpSub").textContent = t.rsvpSub.replace("{d}", fmt(CONFIG.rsvpBy, { day:"numeric", month:"long", year:"numeric" }));
+  $("footNames").textContent = nm1 + " & " + nm2;
+  $("footDate").textContent = long;
+  tick();
+  renderGallery();
+  if ($("play")) $("play").textContent = playing ? t.pause : t.play;
+  document.title = { de: "Unsere Hochzeit", en: "Our wedding", zh: "我们的婚礼" }[lang];
+  if (!$("done").hidden) buildSummary();
+}
+
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang; try { localStorage.setItem("wlang", lang); } catch(e) {} render();
+}));
+
+/* hotels */
+function renderHotels() {
+  const t = T[lang], box = $("hotels"), list = CONFIG.hotels || [];
+  box.innerHTML = list.map(() => `<div class="card"><h3></h3><p class="ink"></p><p class="dist"></p><p class="tel"></p><a class="link" target="_blank" rel="noopener"></a></div>`).join("");
+  [...box.children].forEach((card, i) => {
+    const h = list[i];
+    card.querySelector("h3").textContent = h.name;
+    const addr = card.querySelector(".ink"); if (h.address) addr.textContent = h.address; else addr.remove();
+    card.querySelector(".dist").textContent = (h.note && (h.note[lang] || h.note.en)) || "";
+    const tel = card.querySelector(".tel"); if (h.phone) tel.textContent = t.hTel + " " + h.phone; else tel.remove();
+    const a = card.querySelector("a");
+    const next = new Date(CONFIG.date + "T12:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
+    const url = (h.url || "").replace("{checkIn}", CONFIG.date).replace("{checkOut}", next.toISOString().slice(0, 10));
+    a.href = url ||"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(h.name + " " + (h.address || ""));
+    a.textContent = h.url ? t.hWeb : t.hMap;
+  });
+}
+
+const form = $("form");
+const val = n => (form.querySelector(`input[name=${n}]:checked`) || {}).value;
+const adultsBox = $("adults"), kidsList = $("kids");
+
+/* extra adults / children rows */
+const dietOptions = () => { const t = T[lang]; return `<option value="all" data-i="dAll">${t.dAll}</option><option value="veg" data-i="dVeg">${t.dVeg}</option><option value="vegan" data-i="dVegan">${t.dVegan}</option>`; };
+function addRow(box, kind) {
+  const row = document.createElement("div");
+  if (kind === "adult") {
+    row.className = "person";
+    row.innerHTML = `<div class="item"><span class="who"></span><input class="pname" type="text" autocomplete="off"><button type="button" class="x">×</button></div>`
+      + `<div class="diet2"><select class="pdiet">${dietOptions()}</select><input class="pallergy" type="text" autocomplete="off"></div>`;
+  } else {
+    row.className = "item";
+    row.innerHTML = `<span class="who"></span><span class="age"><input type="number" min="0" max="17" inputmode="numeric"><span data-i="yrs"></span></span><button type="button" class="x">×</button>`;
+  }
+  row.querySelector(".x").addEventListener("click", () => { row.remove(); relabel(); });
+  box.appendChild(row); relabel();
+  row.querySelector("input").focus();
+}
+function relabel() {
+  const t = T[lang];
+  $("f-diet").setAttribute("aria-label", t.fDietYou);
+  $("f-allergy").placeholder = t.allergyPh; $("f-allergy").setAttribute("aria-label", t.fDietYou + " – " + t.allergyPh);
+  [...adultsBox.children].forEach((r, i) => {
+    const w = t.personN.replace("{n}", i + 2), inp = r.querySelector(".pname"), al = r.querySelector(".pallergy");
+    r.querySelector(".who").textContent = w; inp.placeholder = t.namePh; inp.setAttribute("aria-label", w);
+    r.querySelector(".pdiet").setAttribute("aria-label", w + " – " + t.lDiet);
+    al.placeholder = t.allergyPh; al.setAttribute("aria-label", w + " – " + t.allergyPh);
+    r.querySelector(".x").setAttribute("aria-label", t.remove + ": " + w);
+  });
+  [...kidsList.children].forEach((r, i) => {
+    const w = t.kidN.replace("{n}", i + 1), inp = r.querySelector("input");
+    r.querySelector(".who").textContent = w; inp.placeholder = t.ageLbl; inp.setAttribute("aria-label", w + " – " + t.ageLbl);
+    r.querySelector("[data-i=yrs]").textContent = t.yrs;
+    r.querySelector(".x").setAttribute("aria-label", t.remove + ": " + w);
+  });
+}
+$("addAdult").addEventListener("click", () => addRow(adultsBox, "adult"));
+$("addKid").addEventListener("click", () => addRow(kidsList, "kid"));
+
+form.addEventListener("change", e => {
+  if (e.target.name === "come") form.querySelectorAll(".only-yes").forEach(el => el.hidden = !["yes", "maybe"].includes(val("come")));
+  if (e.target.name === "kids") {
+    const yes = val("kids") === "yes";
+    $("kidsBox").hidden = !yes;
+    if (yes && !kidsList.children.length) addRow(kidsList, "kid");
+  }
+});
+
+const adultInputs = () => [...adultsBox.querySelectorAll(".pname")];
+const kidInputs = () => val("kids") === "yes" ? [...kidsList.querySelectorAll("input")] : [];
+
+function buildSummary() {
+  const t = T[lang], answer = val("come"), come = answer === "yes" || answer === "maybe";
+  const lines = [`${t.lName}: ${$("f-name").value.trim()}`, `${t.lCome}: ${t[answer] || t.no}`];
+  if (come) {
+    // one line per adult: name – diet (allergies)
+    const person = (name, sel, al) => {
+      const a = al.value.trim();
+      return `• ${name} – ${sel.selectedOptions[0].textContent}` + (a ? ` · ${t.lAllergy}: ${a}` : "");
+    };
+    const adults = [person($("f-name").value.trim(), $("f-diet"), $("f-allergy")),
+      ...[...adultsBox.children].map(r => person(r.querySelector(".pname").value.trim(), r.querySelector(".pdiet"), r.querySelector(".pallergy")))];
+    const ages = kidInputs().map(i => i.value.trim());
+    lines.push(`${t.lAd} (${adults.length}):`, ...adults);
+    lines.push(ages.length ? `${t.lCh} (${ages.length}): ${ages.map(a => t.ageFmt.replace("{a}", a)).join(", ")}` : `${t.lCh}: ${t.none}`);
+  }
+  const msg = $("f-msg").value.trim(); if (msg) lines.push(`${t.lMsg}: ${msg}`);
+  const body = lines.join("\n");
+  $("summary").textContent = body;
+  return body;
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault(); const t = T[lang];
+  if (!$("f-name").value.trim()) { $("err").textContent = t.errName; $("f-name").focus(); return; }
+  if (!val("come")) { $("err").textContent = t.errCome; return; }
+  if (["yes", "maybe"].includes(val("come"))) {
+    const emptyAdult = adultInputs().find(i => !i.value.trim());
+    if (emptyAdult) { $("err").textContent = t.errAdults; emptyAdult.focus(); return; }
+    const emptyKid = kidInputs().find(i => !i.value.trim());
+    if (emptyKid) { $("err").textContent = t.errKids; emptyKid.focus(); return; }
+  }
+  $("err").textContent = "";
+  buildSummary(); form.hidden = true; $("done").hidden = false; $("done").scrollIntoView({ block:"nearest" });
+});
+$("edit").addEventListener("click", () => { $("done").hidden = true; form.hidden = false; });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("summary").textContent); $("copy").textContent = T[lang].copied; setTimeout(() => $("copy").textContent = T[lang].copy, 1800); }
+  catch(e) { // fallback: select the text so it can be copied manually
+    const r = document.createRange(); r.selectNodeContents($("summary"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+});
+
+render();
+restart();
+
+/* scroll reveal */
+const revealIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); } }), { threshold: .15 }) : null;
+function watchReveal() {
+  document.querySelectorAll(".day h2, .day .sub, .sched li, #ort h2, .card, #stay h2, #stay .sub, #stay .note, .gifts h2, .gifts p, .rsvp h2, .rsvp .sub, form").forEach(el => {
+    if (el.classList.contains("in")) return;
+    el.classList.add("rv"); if (revealIO) revealIO.observe(el); else el.classList.add("in");
+  });
+  document.querySelectorAll(".gallery .head").forEach(el => revealIO ? revealIO.observe(el) : el.classList.add("in"));
+}
+watchReveal();
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => document.querySelectorAll(".sched li").forEach(li => li.classList.add("rv", "in"))));
+
+/* active nav link */
+const navLinks = [...document.querySelectorAll("nav a")];
+const navIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" }) : null;
+if (navIO) ["home", "fotos", "ablauf", "ort", "stay", "gifts", "rsvp"].forEach(id => { if ($(id)) navIO.observe($(id)); });
+}
+</script>
+</body>
+</html>
